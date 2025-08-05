@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Priya & Sujal Quiz 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Comic Sans MS', cursive;
+      padding: 20px;
+    }
+    .question-box {
+      display: none;
+    }
+    .runaway {
+      position: absolute;
+    }
+    .draggable {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 5px;
+      cursor: grab;
+    }
+    .dropzone {
+      min-height: 50px;
+      border: 2px dashed #aaa;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="text-center">
+    <div id="intro">
+      <h1>Hi Priya 💖</h1>
+      <p>You are going to see 10 questions...</p>
+      <p>Every incorrect answer = 2 kisses 😘</p>
+      <button class="btn btn-primary" onclick="nextQuestion()">Continue</button>
+    </div>
+
+    <div id="q1" class="question-box">
+      <h3>When did you meet Sujal? 🥰</h3>
+      <input type="text" id="q1input" class="form-control w-50 mx-auto" placeholder="DD MMM YYYY">
+      <button class="btn btn-success mt-2" onclick="checkQ1()">Submit</button>
+      <p class="text-danger" id="q1msg"></p>
+    </div>
+
+    <div id="q2" class="question-box">
+      <h3>When did you block him on Instagram? 🚫</h3>
+      <div>
+        <button class="btn btn-outline-dark" onclick="checkQ2('1feb')">1 Feb</button>
+        <button class="btn btn-outline-dark" onclick="checkQ2('31jan')">31 Jan</button>
+        <button class="btn btn-outline-dark" onclick="checkQ2('2feb')">2 Feb</button>
+        <button class="btn btn-outline-dark" onclick="checkQ2('3feb')">3 Feb</button>
+      </div>
+      <p class="text-danger" id="q2msg"></p>
+    </div>
+
+    <div id="q3" class="question-box">
+      <h3>When did you give your WhatsApp number? 📱</h3>
+      <div>
+        <button class="btn btn-outline-dark" onclick="checkQ3('31march')">31 March</button>
+        <button class="btn btn-outline-dark" onclick="checkQ3('3april')">3 April</button>
+        <button class="btn btn-outline-dark" onclick="checkQ3('5april')">5 April</button>
+        <button class="btn btn-outline-dark" onclick="checkQ3('14april')">14 April</button>
+      </div>
+      <p class="text-danger" id="q3msg"></p>
+    </div>
+
+    <div id="q4" class="question-box">
+      <h3>Whose birthday did you miss? 🎂</h3>
+      <div>
+        <button class="btn btn-outline-dark" onclick="checkQ4('aditi')">Aditi</button>
+        <button class="btn btn-outline-dark" onclick="checkQ4('sujal')">Sujal</button>
+        <button class="btn btn-outline-dark" onclick="checkQ4('ishita')">Ishita</button>
+        <button class="btn btn-outline-dark" onclick="checkQ4('anjali')">Anjali</button>
+      </div>
+      <p class="text-danger" id="q4msg"></p>
+    </div>
+
+    <div id="q5" class="question-box">
+      <h3>Do you still think Sujal would let you go if you behave rude? 😠</h3>
+      <button class="btn btn-danger" onclick="checkQ5('yes')">Yes</button>
+      <button class="btn btn-secondary" onclick="checkQ5('no')">No</button>
+      <p class="text-danger" id="q5msg"></p>
+    </div>
+
+    <div id="q6" class="question-box">
+      <h3>When was your first video call? 📞</h3>
+      <div>
+        <button class="btn btn-outline-dark" onclick="checkQ6('16jan')">16 Jan</button>
+        <button class="btn btn-outline-dark" onclick="checkQ6('15jan')">15 Jan</button>
+        <button class="btn btn-outline-dark" onclick="checkQ6('17jan')">17 Jan</button>
+        <button class="btn btn-outline-dark" onclick="checkQ6('18jan')">18 Jan</button>
+      </div>
+      <p class="text-danger" id="q6msg"></p>
+    </div>
+
+    <div id="q7" class="question-box">
+      <h3>When did you come into the relationship? 💑</h3>
+      <input type="text" id="q7input" class="form-control w-50 mx-auto" placeholder="DD MMM YYYY">
+      <button class="btn btn-success mt-2" onclick="checkQ7()">Submit</button>
+      <p class="text-danger" id="q7msg"></p>
+    </div>
+
+    <div id="q8" class="question-box">
+      <h3>When did Sujal first visit Kolkata? ✈️</h3>
+      <div>
+        <button class="btn btn-outline-dark" onclick="checkQ8('25')">25 April 2023</button>
+        <button class="btn btn-outline-dark" onclick="checkQ8('26')">26 April 2023</button>
+        <button class="btn btn-outline-dark" onclick="checkQ8('27')">27 April 2023</button>
+        <button class="btn btn-outline-dark" onclick="checkQ8('28')">28 April 2023</button>
+      </div>
+      <p class="text-danger" id="q8msg"></p>
+    </div>
+
+    <div id="q9" class="question-box">
+      <h3>How many slaps should Sujal give your annoying friend? 😤</h3>
+      <div>
+        <button class="btn btn-outline-dark" onclick="checkQ9('5')">5</button>
+        <button class="btn btn-outline-dark" onclick="checkQ9('8')">8</button>
+        <button class="btn btn-outline-dark" onclick="checkQ9('10')">10</button>
+        <button class="btn btn-outline-dark" onclick="checkQ9('infinite')">Infinite</button>
+      </div>
+      <p class="text-danger" id="q9msg"></p>
+    </div>
+
+    <div id="q10" class="question-box">
+      <h3>Who do you love the most? 💕</h3>
+      <p>Select any two:</p>
+      <div class="form-check text-start w-50 mx-auto">
+        <input class="form-check-input" type="checkbox" value="Sujal" id="checkSujal">
+        <label class="form-check-label" for="checkSujal">Sujal</label>
+      </div>
+      <div class="form-check text-start w-50 mx-auto">
+        <input class="form-check-input" type="checkbox" value="Aditi" id="checkAditi">
+        <label class="form-check-label" for="checkAditi">Aditi</label>
+      </div>
+      <div class="form-check text-start w-50 mx-auto">
+        <input class="form-check-input" type="checkbox" value="Ayush" id="checkAyush">
+        <label class="form-check-label" for="checkAyush">Ayush</label>
+      </div>
+      <div class="form-check text-start w-50 mx-auto">
+        <input class="form-check-input" type="checkbox" value="Prashant Bhaiya" id="checkPrashant">
+        <label class="form-check-label" for="checkPrashant">Prashant Bhaiya</label>
+      </div>
+      <button class="btn btn-success mt-3" onclick="checkQ10()">Submit</button>
+      <p class="text-danger" id="q10msg"></p>
+    </div>
+
+    <div id="q11" class="question-box">
+      <h3>Do you love Sujal? 💘</h3>
+      <button class="btn btn-success" onclick="finalLove()">Yes</button>
+      <button id="noBtn" class="btn btn-danger">No</button>
+    </div>
+
+    <div id="result" class="question-box">
+      <h2>I am yours, I will never leave you 💍</h2>
+      <p>Priya humesha Sujal ke sath hi hogi ❤️</p>
+      <h3>Total Incorrect: <span id="incorrectCount"></span></h3>
+      <h3>You owe Sujal <span id="kissCount"></span> kisses 💋</h3>
+      <h4>Kissing on lips = 10 cheek kisses. Your choice 😘</h4>
+      <p>I love you Mohatarama 😚</p>
+      <p>Kabhi nhi chorna mujhe... I’ll love you forever 💖</p>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    let incorrect = 0;
+    const boxes = ["intro", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "result"];
+
+    function show(id) {
+      boxes.forEach(b => document.getElementById(b).style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function nextQuestion() {
+      current++;
+      show(boxes[current]);
+    }
+
+    function checkQ1() {
+      const val = document.getElementById("q1input").value.toLowerCase();
+      if (val.includes("22 nov")) nextQuestion();
+      else { incorrect++; document.getElementById("q1msg").innerText = "Dimag pe jor dalo! 🤯"; }
+    }
+
+    function checkQ2(ans) {
+      if (ans === "1feb") nextQuestion();
+      else { incorrect++; document.getElementById("q2msg").innerText = "Block kia lekin date bhul gyi...wah nhi nhi wah.."; }
+    }
+
+    function checkQ3(ans) {
+      if (ans === "5april") nextQuestion();
+      else { incorrect++; document.getElementById("q3msg").innerText = "Raha nhi gya tha tere se.. yahi cheez to mujhe tere lie aur pyar padhya.."; }
+    }
+
+    function checkQ4(ans) {
+      if (ans === "sujal") nextQuestion();
+      else { incorrect++; document.getElementById("q4msg").innerText = "Ohh Sujal bhool gyi? 😢"; }
+    }
+
+    function checkQ5(ans) {
+      if (ans === "no") nextQuestion();
+      else { document.getElementById("q5msg").innerText = "Click No. Sujal will never let you go!"; }
+    }
+
+    function checkQ6(ans) {
+      if (ans === "16jan") nextQuestion();
+      else { incorrect++; document.getElementById("q6msg").innerText = "First video call ka date bhool gyi? 😭"; }
+    }
+
+    function checkQ7() {
+      const val = document.getElementById("q7input").value.toLowerCase();
+      if (val.includes("27 jan")) nextQuestion();
+      else { incorrect++; document.getElementById("q7msg").innerText = "Try remembering... it was 27 Jan 2023 ❤️"; }
+    }
+
+    function checkQ8(ans) {
+      if (ans === "26") nextQuestion();
+      else { incorrect++; document.getElementById("q8msg").innerText = "Nope, try again!"; }
+    }
+
+    function checkQ9(ans) {
+      if (ans === "infinite") nextQuestion();
+      else { incorrect++; document.getElementById("q9msg").innerText = "Hmm, bahoot humdardi aa rhi hai.."; }
+    }
+
+    function checkQ10() {
+      const sujal = document.getElementById("checkSujal").checked;
+      const prashant = document.getElementById("checkPrashant").checked;
+      const totalSelected =
+        [sujal, prashant,
+         document.getElementById("checkAditi").checked,
+         document.getElementById("checkAyush").checked]
+        .filter(Boolean).length;
+
+      if (sujal && prashant && totalSelected === 2) {
+        nextQuestion();
+      } else {
+        document.getElementById("q10msg").innerText = "Wapas se socho kisko jayada pyar krti ho 💔";
+      }
+    }
+
+    function finalLove() {
+      document.getElementById("incorrectCount").innerText = incorrect;
+      document.getElementById("kissCount").innerText = incorrect * 10;
+      nextQuestion();
+    }
+
+    document.getElementById("noBtn").onmouseover = function () {
+      this.style.position = "absolute";
+      this.style.top = Math.random() * window.innerHeight + 'px';
+      this.style.left = Math.random() * window.innerWidth + 'px';
+    };
+  </script>
+</body>
+</html>
